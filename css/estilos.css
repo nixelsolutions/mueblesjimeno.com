@@ -1,0 +1,220 @@
+/* Muebles Jimeno — mueblesjimeno.com */
+:root{
+  --lino:#eef0ea;         /* fondo: lino gris verdoso */
+  --papel:#f8f8f4;
+  --tinta:#2b1418;        /* texto: berenjena muy oscuro */
+  --tinta-suave:#5e4a4c;
+  --granate:#8a1622;      /* el color del rótulo y del logo */
+  --granate-hondo:#5c0d17;
+  --salvia:#55634f;       /* el verde de los dormitorios juveniles */
+  --salvia-hondo:#2f3a2c;
+  --roble:#b98f58;        /* la madera */
+  --linea:rgba(43,20,24,.16);
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --texto:"Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ancho:76rem;
+  --lado:clamp(1.25rem, 5vw, 4rem);
+  --radio:.35rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word;background:var(--lino);color:var(--tinta);font:400 1.0625rem/1.65 var(--texto);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,figure,ul,blockquote{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--granate);outline-offset:3px;border-radius:2px}
+.oscuro :focus-visible{outline-color:#fff}
+.salto{position:absolute;left:-999px;top:0;background:var(--tinta);color:#fff;padding:.6rem 1rem;z-index:100}
+.salto:focus{left:.5rem;top:.5rem}
+.centro{max-width:var(--ancho);margin-inline:auto;padding-inline:var(--lado)}
+
+h1,h2,h3{font-family:var(--display);font-weight:400;font-variation-settings:"SOFT" 100;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2.1rem, 5.2vw, 3.9rem)}
+h2 em,h1 em{font-style:italic;font-weight:300;color:var(--granate)}
+.oscuro h2 em{color:#e9c99a}
+.entrada{max-width:34rem;color:var(--tinta-suave);font-size:1.125rem}
+
+/* ---------- Botones ---------- */
+.boton{
+  display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.7rem 1.35rem;border-radius:999px;
+  font:600 1rem/1 var(--texto);text-decoration:none;border:1.5px solid var(--granate);
+  background:var(--granate);color:#fff;transition:background .2s, color .2s, border-color .2s;
+}
+.boton:hover{background:var(--granate-hondo);border-color:var(--granate-hondo)}
+.boton.linea{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.boton.linea:hover{background:var(--tinta);color:#fff}
+.oscuro .boton.linea{color:#fff;border-color:rgba(255,255,255,.7)}
+.oscuro .boton.linea:hover{background:#fff;color:var(--tinta);border-color:#fff}
+.boton svg{width:1.05em;height:1.05em;flex:none}
+
+/* ---------- Cabecera ---------- */
+.cabecera{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--lino) 90%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.cabecera .centro{display:flex;align-items:center;gap:1.5rem;min-height:4.5rem}
+.cabecera .logo img{width:clamp(9.5rem, 17vw, 13rem)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(1rem, 2.2vw, 2rem)}
+.nav a:not(.boton):not(.red){text-decoration:none;font-weight:500;font-size:.98rem;padding:.4rem 0;border-bottom:1.5px solid transparent}
+.nav a:not(.boton):not(.red):hover{border-color:var(--granate)}
+.menu-btn{display:none;margin-left:auto;background:none;border:1.5px solid var(--tinta);border-radius:999px;min-height:2.75rem;padding:0 1.1rem;font:600 .95rem var(--texto);color:var(--tinta);cursor:pointer}
+@media (max-width:70rem){
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--papel);border-bottom:1px solid var(--linea);padding:.5rem var(--lado) 1.25rem;display:none}
+  .nav.abierta{display:flex}
+  .nav a:not(.boton):not(.red){padding:.9rem 0;border-bottom:1px solid var(--linea);font-size:1.1rem}
+  .nav .boton{margin-top:1rem;justify-content:center}
+}
+
+/* ---------- Portada ---------- */
+.portada{padding-block:clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem)}
+.portada .centro{display:grid;gap:clamp(2rem, 5vw, 4.5rem);align-items:center}
+@media (min-width:60rem){.portada .centro{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr)}}
+.portada .centro.medida{display:block}
+.portada h1{font-size:clamp(2.9rem, 7.6vw, 6rem);margin-bottom:1.5rem}
+.portada .entrada{margin-bottom:2rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.75rem}
+.estampa{position:relative;padding-bottom:clamp(2.5rem, 7vw, 4.5rem)}
+.estampa .grande{width:88%;aspect-ratio:4/3.3;object-fit:cover;border-radius:var(--radio)}
+.estampa .pequena{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radio);border:.5rem solid var(--lino)}
+
+/* La cota: la medida de la casa, de 1971 a hoy */
+.cota{display:flex;align-items:center;gap:1rem;margin-top:clamp(2.5rem, 6vw, 4.5rem);font:500 .95rem/1.2 var(--texto);color:var(--tinta-suave)}
+.cota b{font:400 clamp(1.4rem, 3vw, 2rem)/1 var(--display);color:var(--tinta);font-variation-settings:"SOFT" 100}
+.cota .raya{flex:1;height:1.1rem;position:relative;min-width:1.5rem;
+  background:linear-gradient(var(--tinta),var(--tinta)) center/100% 1px no-repeat;border-inline:1px solid var(--tinta);
+  transform-origin:left center;animation:mide 1.3s cubic-bezier(.6,0,.2,1) .3s both}
+.cota .raya + span{white-space:nowrap}
+.cota .raya.b{transform-origin:right center}
+@keyframes mide{from{transform:scaleX(0)}}
+@media (max-width:40rem){.cota{font-size:.85rem;gap:.6rem}}
+
+/* ---------- Secciones ---------- */
+.seccion{padding-block:clamp(4rem, 9vw, 8rem)}
+.cab-seccion{display:grid;gap:1.25rem 4rem;margin-bottom:clamp(2.5rem, 5vw, 4rem);align-items:end}
+@media (min-width:60rem){.cab-seccion{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+
+/* Qué hacemos */
+.ambientes{display:grid;gap:clamp(1rem, 2vw, 1.5rem)}
+.ambiente{position:relative;display:block;border-radius:var(--radio);overflow:hidden;background:var(--tinta);color:#fff;min-height:20rem}
+.ambiente img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ambiente:hover img{transform:scale(1.04)}
+.ambiente .pie{position:absolute;inset:auto 0 0 0;padding:4.5rem 1.4rem 1.3rem;background:linear-gradient(to top, rgba(30,10,13,.86), rgba(30,10,13,0))}
+.ambiente h3{font-size:clamp(1.5rem, 2.6vw, 2rem);margin-bottom:.3rem}
+.ambiente p{font-size:.98rem;line-height:1.45;opacity:.92;max-width:26rem}
+@media (min-width:48rem){
+  .ambientes{grid-template-columns:repeat(6, 1fr);grid-auto-rows:minmax(17rem, 23vw)}
+  .ambiente{min-height:0}
+  .ambiente:nth-child(1){grid-column:span 4}
+  .ambiente:nth-child(2){grid-column:span 2}
+  .ambiente:nth-child(3){grid-column:span 2}
+  .ambiente:nth-child(4){grid-column:span 2}
+  .ambiente:nth-child(5){grid-column:span 2}
+}
+.catalogo{margin-top:clamp(2.5rem, 5vw, 4rem);display:grid;gap:0 3rem;border-top:1px solid var(--linea)}
+@media (min-width:48rem){.catalogo{grid-template-columns:1fr 1fr}}
+.catalogo li{padding:1rem 0;border-bottom:1px solid var(--linea);font:400 clamp(1.15rem, 1.9vw, 1.4rem)/1.3 var(--display);font-variation-settings:"SOFT" 100}
+
+/* Infantil y juvenil */
+.oscuro{background:var(--salvia-hondo);color:#f1f3ec}
+.oscuro .entrada{color:#cfd6c8}
+.carrusel{display:flex;gap:clamp(.9rem, 2vw, 1.5rem);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--lado) 1.5rem;scroll-padding-inline:var(--lado);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent}
+.carrusel::-webkit-scrollbar{height:6px}.carrusel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:3px}
+.carrusel figure{flex:none;width:min(78vw, 31rem);scroll-snap-align:start}
+.carrusel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radio);background:#44513f}
+.carrusel figcaption{margin-top:.8rem;font:400 1.3rem/1.2 var(--display);font-variation-settings:"SOFT" 100}
+.flechas{display:flex;gap:.6rem;justify-content:flex-end;margin-bottom:1.25rem}
+.flechas button{width:3rem;height:3rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.flechas button:hover{background:#fff;color:var(--salvia-hondo)}
+.flechas svg{width:1.1rem;height:1.1rem}
+@media (max-width:48rem){.flechas{display:none}}
+
+/* Servicios */
+.servicios{display:grid;gap:clamp(2rem, 4vw, 3.5rem)}
+@media (min-width:56rem){.servicios{grid-template-columns:repeat(3, 1fr)}}
+.servicio{border-top:2px solid var(--granate);padding-top:1.4rem}
+.servicio h3{font-size:clamp(1.5rem, 2.4vw, 1.9rem);margin-bottom:.8rem}
+.servicio p{color:var(--tinta-suave)}
+
+/* En la tienda */
+.tienda{background:var(--papel)}
+.mosaico{display:grid;gap:clamp(.9rem, 2vw, 1.5rem);grid-template-columns:repeat(2, 1fr)}
+@media (min-width:56rem){.mosaico{grid-template-columns:repeat(5, 1fr)}}
+.mosaico figure:last-child{grid-column:1 / -1}
+@media (min-width:56rem){.mosaico figure:last-child{grid-column:auto}}
+.mosaico img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radio)}
+@media (max-width:56rem){.mosaico figure:last-child img{aspect-ratio:2/1}}
+.mosaico figcaption{margin-top:.7rem;font-size:.95rem;line-height:1.4;color:var(--tinta-suave)}
+.mosaico figcaption strong{display:block;font:400 1.2rem/1.2 var(--display);color:var(--tinta);font-variation-settings:"SOFT" 100}
+
+/* Opiniones */
+.opiniones{display:grid;gap:clamp(1.5rem, 3vw, 2.5rem)}
+@media (min-width:52rem){.opiniones{grid-template-columns:1.25fr 1fr}}
+.opinion{background:var(--papel);border-radius:var(--radio);padding:clamp(1.5rem, 3vw, 2.25rem);display:flex;flex-direction:column;gap:1.25rem;justify-content:space-between}
+.opinion p{font:400 clamp(1.2rem, 2vw, 1.5rem)/1.35 var(--display);font-variation-settings:"SOFT" 100}
+.opinion:first-child p{font-size:clamp(1.4rem, 2.7vw, 2.05rem)}
+.opinion footer{font-size:.95rem;color:var(--tinta-suave)}
+.opinion footer strong{color:var(--tinta);font-weight:600}
+@media (min-width:52rem){.opinion:first-child{grid-row:span 3}}
+.fuente{margin-top:1.75rem}
+.fuente a{font-weight:600;text-underline-offset:.2em}
+
+/* Visítanos */
+.visita{background:var(--granate-hondo);color:#f7ebe6}
+.visita h2 em{color:#f0c9a0}
+.visita .centro{display:grid;gap:clamp(2rem, 5vw, 4rem)}
+@media (min-width:60rem){.visita .centro{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.datos{margin-top:2rem;display:grid;gap:1.4rem}
+.datos dt{font-size:.9rem;color:#e3bdb4;margin-bottom:.15rem}
+.datos dd{margin:0;font:400 clamp(1.2rem, 2.2vw, 1.55rem)/1.3 var(--display);font-variation-settings:"SOFT" 100}
+.datos a{text-decoration-thickness:1px;text-underline-offset:.2em}
+.visita .acciones{margin-top:2.25rem}
+.visita .boton{background:#fff;color:var(--granate-hondo);border-color:#fff}
+.visita .boton:hover{background:#f0c9a0;border-color:#f0c9a0}
+.visita .boton.linea{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.visita .boton.linea:hover{background:#fff;color:var(--granate-hondo)}
+.lugar{display:grid;gap:1rem}
+.lugar img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radio)}
+.lugar iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:var(--radio);background:#3d0a11}
+
+/* Pie */
+.pie-pagina{background:var(--tinta);color:#d9cccb;padding-block:3rem 2rem;font-size:.95rem}
+.pie-pagina .centro{display:grid;gap:2rem}
+@media (min-width:52rem){.pie-pagina .arriba{display:flex;justify-content:space-between;align-items:flex-start;gap:3rem}}
+.pie-pagina .logo img{width:13rem;margin-bottom:1rem}
+.pie-pagina nav{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin-top:1.5rem}
+.pie-pagina nav a,.pie-pagina p a{display:inline-block;padding-block:.65rem}
+@media (min-width:52rem){.pie-pagina nav{margin-top:.4rem}}
+.pie-pagina a{text-underline-offset:.2em}
+.pie-pagina a:hover{color:#fff}
+.pie-pagina :focus-visible{outline-color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.16);padding-top:1.25rem;color:#a99a99;font-size:.875rem}
+
+/* Página de texto (accesibilidad) */
+.documento{padding-block:clamp(3rem, 7vw, 6rem)}
+.documento .centro{max-width:48rem}
+.documento h1{font-size:clamp(2.4rem, 6vw, 4rem);margin-bottom:2rem}
+.documento h2{font-size:clamp(1.5rem, 3vw, 2rem);margin:2.5rem 0 .8rem}
+.documento h3{font:600 1.05rem/1.4 var(--texto);letter-spacing:0;margin:1.75rem 0 .5rem}
+.documento p{margin-bottom:1rem}
+.documento ul{list-style:disc;padding-left:1.3rem;margin-bottom:1rem}
+.documento li{margin-bottom:.45rem}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Los destinos de ancla no quedan tapados por la cabecera fija */
+section[id]{scroll-margin-top:4.5rem}
+
+/* Zonas de toque cómodas en móvil */
+.cabecera .logo{display:flex;align-items:center;min-height:2.75rem}
+.datos a,.fuente a{display:inline-block;padding-block:.5rem}
+.datos dd{line-height:1.25}
+
+/* Redes en la cabecera */
+.redes{display:flex;gap:.4rem}
+.red{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid var(--linea);color:var(--tinta);transition:background .2s,color .2s,border-color .2s}
+.red:hover{background:var(--granate);border-color:var(--granate);color:#fff}
+.red svg{width:1.25rem;height:1.25rem}
+@media (max-width:70rem){.redes{margin-top:1.1rem;justify-content:center;gap:.75rem}.nav .boton{margin-top:.9rem}}
+.nav a{white-space:nowrap}
